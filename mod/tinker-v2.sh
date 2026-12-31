@@ -4,7 +4,9 @@
 # Tinker V2: starts Analog FPV and puts the goggles back to normal afterwards, however it ends.
 #   tinker-v2.sh            start (this is what the menu entry runs)
 #   tinker-v2.sh --check    only check that these goggles are supported
+#   tinker-v2.sh --version  print the version
 # For tests: MAXSEC=<s> stops after that time, KEEP=1 keeps the log, EXTRA="..." adds program options.
+VERSION=0.2.0
 D=${0%/*}
 APPBIN=$D/tinker_v2
 KO=$D/sdrring.ko
@@ -74,10 +76,12 @@ cleanup() {
     [ "$KEEP" = 1 ] || rm -f $LOG
 }
 
+[ "$1" = --version ] && { echo $VERSION; exit 0; }
 [ "$1" = --check ] && LOG=/dev/null
 : >$LOG
+echo "tinker-v2: version $VERSION" >>$LOG
 check || exit 1
-[ "$1" = --check ] && { echo "tinker-v2: SUPPORTED"; exit 0; }
+[ "$1" = --check ] && { echo "tinker-v2: SUPPORTED (Tinker V2 $VERSION)"; exit 0; }
 
 if [ -f $LOCK ]; then
     old=$(cat $LOCK)

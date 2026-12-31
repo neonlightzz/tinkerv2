@@ -59,4 +59,4 @@ if [ -z "$R" ]; then
     echo "Restarting the DJI menu..."
     if [ "$(getprop $GUI)" = 1 ]; then setprop $GUI 0; sleep 3; setprop $GUI 1; fi
 fi
-echo "TV2_OK installed"
+echo "TV2_OK installed version $($T/tinker-v2.sh --version)"
