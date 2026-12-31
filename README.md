@@ -15,6 +15,8 @@ It runs at about **20-23 FPS with PAL** and **26-28 FPS with NTSC**.
 ## What you need
 
 - **DJI FPV Goggles V2** with firmware **01.00.0607**. Any other version is refused and nothing is changed
+- Radio firmware: the original one of 01.00.0607 (tested), or the one from **V01.07.0000** (not tested yet, but its DIY mode
+  radio code is identical). An update in FPV Drone mode may change it while the goggles still show 01.00.0607
 - **WTFOS** from [fpv.wtf](https://fpv.wtf). If you already have it, you are good to go, the modloader is included
 - `fan-control` from fpv.wtf is recommended
 - A Windows PC and a USB cable that carries data. ADB is included
@@ -98,7 +100,8 @@ temporary files, then checks that nothing is left. Other mods and Moonlight stay
 | Problem | Try |
 |---|---|
 | `No goggles found` | Other USB cable or port, ADB enabled, only one device connected |
-| `NOT SUPPORTED` | Firmware is not 01.00.0607 |
+| `NOT SUPPORTED: other goggles firmware` | Firmware is not 01.00.0607 |
+| `NOT SUPPORTED: unknown radio firmware` | Do not bypass the check. Open an issue with the full message. `tools/radio_fingerprint.py` can compare your `cp.img` |
 | `WTFOS mod support is missing` | Install WTFOS from fpv.wtf. If you already have it, check there that `wtfos-modloader` is installed |
 | Analog FPV is not in the menu | Restart the goggles |
 | It returns to the DJI menu by itself | Switch to DIY mode. If it still happens, restart the goggles |

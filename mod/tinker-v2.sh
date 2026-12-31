@@ -34,8 +34,9 @@ check() {
     case "$(cat /proc/cmdline)" in *androidboot.slot_suffix=2*) slot=cp_2 ;; esac
     sum=$($BB head -c 4096 /dev/block/platform/soc/f0000000.ahb/f0400000.dwmmc0/by-name/$slot | $BB md5sum)
     case "$sum" in
-        a0e9edc6c6f9b84ac1b788da4ae39005*) ;;
-        *) say "NOT SUPPORTED: other radio firmware. Tinker V2 needs version 01.00.0607"; return 1 ;;
+        a0e9edc6c6f9b84ac1b788da4ae39005*) ;;   # original 01.00.0607
+        f8e65a675a9750b45953af267d5280c2*) ;;   # V01.07.0000, same DIY mode code
+        *) say "NOT SUPPORTED: unknown radio firmware (${sum%% *}). See Problems in the README"; return 1 ;;
     esac
     [ -x /system/bin/dji_mb_ctrl ] || { say "NOT SUPPORTED: dji_mb_ctrl is missing"; return 1; }
     return 0
