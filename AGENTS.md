@@ -24,11 +24,27 @@ Tinker V2 adds **Analog FPV** to the menu of the DJI FPV Goggles V2. See `README
 
 ## Version
 
-The version is `VERSION` in `mod/tinker-v2.sh`. Bump it and update `CHANGELOG.md` in the same commit.
+The version is `MAJOR.MINOR.PATCH`, for example `0.3.0`. It is set in one place only: `VERSION` in `mod/tinker-v2.sh`.
+The installer, `--check`, `--version` and the log read it from there.
 
-- Fix: 0.2.0 to 0.2.1
-- New feature or firmware: 0.2.0 to 0.3.0
-- Only docs, pictures or tests: no bump
+| Number | When to raise it | Example |
+|---|---|---|
+| PATCH | Something is fixed, nothing new | 0.3.0 to 0.3.1 |
+| MINOR | New feature, or support for another firmware or computer. PATCH goes back to 0 | 0.3.1 to 0.4.0 |
+| MAJOR | First stable release, or old installs or settings stop working. The others go back to 0 | 0.4.0 to 1.0.0 |
+| None | Only docs, pictures or tests changed | |
+
+It stays below 1.0.0 while this is an early version.
+
+To release a version:
+
+1. Change `VERSION` in `mod/tinker-v2.sh`.
+2. Add the version, the date and what changed at the top of `CHANGELOG.md`.
+3. Commit all of it together: `Release 0.4.0: what is new`.
+4. Tag it: `git tag -a v0.4.0 -m "Tinker V2 0.4.0"`.
+5. Push the commit and the tag: `git push --follow-tags`.
+
+Never change or reuse a version that is already pushed. Make a new one.
 
 ## Commit
 
