@@ -11,12 +11,13 @@ Tinker V2 adds **Analog FPV** to the menu of the DJI FPV Goggles V2. See `README
 | `src/` | Source code of the program. `build.sh` builds it into `mod/` |
 | `src/kmod/` | Source code of the kernel module that reads the radio signal fast |
 | `tests/` | Makes PAL and NTSC test signals, to test without a VTX |
-| `tools/` | Tools for the computer: radio firmware comparison |
-| `tools/adb/` | Google's ADB for Windows, used by the installer |
+| `tools/` | Tools for the computer: radio firmware comparison, and `adb.sh` for the Mac and Linux installer |
+| `tools/adb/` | Google's ADB for Windows, used by `INSTALL.bat` and `UNINSTALL.bat` |
 | `images/` | Pictures for the README |
 
 ## Rules
 
+- `INSTALL.bat` and `INSTALL.sh` must do the same. So must `UNINSTALL.bat` and `UNINSTALL.sh`.
 - Receive only. Never transmit, and never write to the DJI firmware.
 - Never loosen the firmware check for a version nobody compared or tested.
 - After exit, the DJI screen and the radio must be back to normal.

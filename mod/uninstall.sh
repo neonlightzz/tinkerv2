@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (c) 2026 NeonLightzz
-# Runs on the goggles, started by UNINSTALL.bat. Removes everything Tinker V2 ever put there; touches nothing else.
+# Runs on the goggles, started by UNINSTALL.bat or UNINSTALL.sh. Removes everything Tinker V2 ever put there; touches nothing else.
 R=${TV2_ROOT:-}
 BB=/opt/bin/busybox
 A=$R/opt/share/applications

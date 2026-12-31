@@ -6,7 +6,7 @@
 #   tinker-v2.sh --check    only check that these goggles are supported
 #   tinker-v2.sh --version  print the version
 # For tests: MAXSEC=<s> stops after that time, KEEP=1 keeps the log, EXTRA="..." adds program options.
-VERSION=0.2.0
+VERSION=0.3.0
 D=${0%/*}
 APPBIN=$D/tinker_v2
 KO=$D/sdrring.ko

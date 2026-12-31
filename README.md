@@ -19,16 +19,19 @@ It runs at about **20-23 FPS with PAL** and **26-28 FPS with NTSC**.
   radio code is identical). An update in FPV Drone mode may change it while the goggles still show 01.00.0607
 - **WTFOS** from [fpv.wtf](https://fpv.wtf). If you already have it, you are good to go, the modloader is included
 - `fan-control` from fpv.wtf is recommended
-- A Windows PC and a USB cable that carries data. ADB is included
+- A Windows, Mac or Linux computer and a USB cable that carries data
+- ADB. It is included for Windows. On a Mac: `brew install --cask android-platform-tools`. On Debian or Ubuntu: `sudo apt install adb`
 
 ## Install
 
 1. Download and **unzip** the whole folder.
-2. Turn the goggles on and connect them to the PC with USB.
-3. Double-click **`INSTALL.bat`** and wait for `DONE`.
+2. Turn the goggles on and connect them to the computer with USB.
+3. **Windows:** double-click **`INSTALL.bat`**.
+   **Mac and Linux:** open a terminal in the folder and run `sh INSTALL.sh`.
+4. Wait for `DONE`.
 
 The goggles menu restarts once. **Analog FPV** is now at the end of the menu.
-To update, run the new `INSTALL.bat`. Your settings are kept.
+To update, download the new version and install it the same way. Your settings are kept.
 
 ## Use
 
@@ -84,7 +87,7 @@ Neighbouring channels can turn green together. The scanner picks the closest one
 
 ## Uninstall
 
-Connect the goggles and double-click **`UNINSTALL.bat`**. It removes the app, the menu entry, the settings and
+Connect the goggles and double-click **`UNINSTALL.bat`**, or run `sh UNINSTALL.sh` on a Mac or Linux. It removes the app, the menu entry, the settings and
 temporary files, then checks that nothing is left. Other mods and Moonlight stay.
 
 ## Known limits

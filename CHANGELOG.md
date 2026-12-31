@@ -2,6 +2,10 @@
 
 The version is `VERSION` in `mod/tinker-v2.sh`.
 
+## 0.3.0 - 2026-12-31
+
+- Install and uninstall from Mac and Linux with `INSTALL.sh` and `UNINSTALL.sh`
+
 ## 0.2.0 - 2026-12-31
 
 - Goggles with the V01.07.0000 radio firmware are supported

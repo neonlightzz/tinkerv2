@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (c) 2026 NeonLightzz
-# Runs on the goggles, started by INSTALL.bat. Copies Tinker V2 to /opt and adds the menu entry.
+# Runs on the goggles, started by INSTALL.bat or INSTALL.sh. Copies Tinker V2 to /opt and adds the menu entry.
 # R is only set for tests: it installs into another folder and leaves the DJI interface alone.
 R=${TV2_ROOT:-}
 S=${0%/*}
